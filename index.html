@@ -11,29 +11,29 @@
     <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
     
     <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Konfigurasi Warna & Font Kustom Tailwind -->
+    <!-- Konfigurasi Warna & Font Kustom Tailwind (Modern Vintage Cobalt Blue Palette) -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        ivory: '#FAF8F5',
-                        cream: '#F2ECE1',
-                        gold: '#C5A059',
-                        'gold-dark': '#9E7B36',
-                        sage: '#AB6667',
-                        'sage-dark': '#874D4E',
-                        charcoal: '#2C2A29'
+                        ivory: '#F5F8FC',
+                        cream: '#E6EEF8',
+                        gold: '#C59B57',
+                        'gold-dark': '#8F6A2E',
+                        sage: '#0F62C4',
+                        'sage-dark': '#083A78',
+                        charcoal: '#0B2545'
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
-                        display: ['"Playfair Display"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Cinzel"', '"Playfair Display"', 'serif'],
+                        sans: ['"Lora"', 'serif'],
                     }
                 }
             }
@@ -41,6 +41,14 @@
     </script>
 
     <style>
+        /* Tekstur Kertas Modern Vintage Nuansa Biru Halus */
+        body {
+            background-image: radial-gradient(rgba(15, 98, 196, 0.07) 1px, transparent 0),
+                              radial-gradient(rgba(8, 58, 120, 0.05) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
         /* Mencegah scroll sebelum undangan dibuka */
         body.locked {
             overflow: hidden;
@@ -79,10 +87,15 @@
         .delay-300 { transition-delay: 300ms; }
         .delay-400 { transition-delay: 400ms; }
 
-        /* Ornamen Garis Emas Halus */
+        /* Ornamen Garis Emas & Biru Vintage Halus */
         .gold-divider {
             height: 1px;
-            background: linear-gradient(90deg, transparent, #C5A059, transparent);
+            background: linear-gradient(90deg, transparent, #C59B57, transparent);
+        }
+
+        /* Bingkai Ganda Modern Vintage */
+        .vintage-frame {
+            box-shadow: inset 0 0 0 1px rgba(197, 155, 87, 0.45), 0 12px 30px -10px rgba(8, 58, 120, 0.16);
         }
 
         /* Custom Scrollbar */
@@ -90,10 +103,10 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #FAF8F5;
+            background: #F5F8FC;
         }
         ::-webkit-scrollbar-thumb {
-            background: #C5A059;
+            background: #0F62C4;
             border-radius: 9999px;
         }
     </style>
@@ -151,29 +164,33 @@
         </div>
 
         <!-- Bingkai Ornamen Tipis -->
-        <div class="relative z-10 w-full max-w-lg mx-4 p-8 sm:p-12 border border-gold/40 rounded-3xl bg-sage-dark/40 backdrop-blur-sm text-center shadow-2xl">
-            <p class="uppercase tracking-[0.3em] text-xs sm:text-sm text-gold mb-3 font-medium">Undangan Pernikahan</p>
+        <div class="relative z-10 w-full max-w-lg mx-4 p-8 sm:p-12 border-2 border-gold/55 rounded-2xl bg-sage-dark/55 backdrop-blur-sm text-center shadow-2xl vintage-frame">
+            <div class="flex items-center justify-center gap-3 text-gold/80 text-xs mb-2">
+                <span>✦</span>
+                <p class="uppercase tracking-[0.35em] font-medium">Undangan Pernikahan</p>
+                <span>✦</span>
+            </div>
             
-            <h1 class="font-display text-4xl sm:text-6xl text-ivory font-medium tracking-wide my-4">
+            <h1 class="font-display text-4xl sm:text-6xl text-ivory font-medium tracking-wider my-4">
                 Rayi <span class="font-serif italic text-gold text-3xl sm:text-5xl">&amp;</span> Faiz
             </h1>
             
-            <p class="text-sm sm:text-base text-ivory/80 tracking-widest uppercase mb-8">Sabtu, 9 Januari 2027</p>
+            <p class="text-xs sm:text-sm text-ivory/85 tracking-[0.25em] uppercase mb-8">Sabtu • 09 Januari 2027</p>
 
             <div class="gold-divider w-3/4 mx-auto mb-8"></div>
 
             <!-- Kotak Nama Tamu Dinamis (?to=Nama+Tamu) -->
-            <div class="bg-ivory/10 border border-gold/30 rounded-2xl p-5 mb-8 backdrop-blur-md">
-                <p class="text-xs text-ivory/75 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <div class="bg-ivory/10 border border-gold/40 rounded-xl p-5 mb-8 backdrop-blur-md">
+                <p class="text-xs text-ivory/80 mb-1 italic">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
                 <h2 id="guest-name" class="font-serif text-2xl sm:text-3xl font-semibold text-gold tracking-wide">
                     Tamu Undangan
                 </h2>
-                <p class="text-[11px] text-ivory/60 mt-2 italic">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami.</p>
+                <p class="text-[11px] text-ivory/65 mt-2 italic">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami.</p>
             </div>
 
             <!-- Tombol Buka Undangan -->
-            <button id="btn-open-invitation" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-gold hover:bg-gold-dark text-sage-dark font-semibold rounded-full shadow-lg shadow-gold/20 transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
-                <i class="fa-solid fa-envelope-open-text text-lg transition-transform group-hover:-rotate-12"></i>
+            <button id="btn-open-invitation" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-gold hover:bg-gold-dark text-ivory font-semibold tracking-wider uppercase text-xs sm:text-sm rounded-full shadow-lg shadow-black/25 border border-ivory/30 transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+                <i class="fa-solid fa-envelope-open-text text-base transition-transform group-hover:-rotate-12"></i>
                 <span>Buka Undangan</span>
             </button>
         </div>
@@ -214,223 +231,9 @@
             <div class="max-w-2xl mx-auto z-10">
                 <p class="reveal uppercase tracking-[0.35em] text-xs sm:text-sm text-sage font-semibold mb-4">We Are Getting Married</p>
                 
-                <!-- Foto Hero Ilustrasi Faceless Vector Art Pasangan Muslim -->
+                <!-- FOTO UTAMA ATAS (Ganti src="DSC05577.jpg" dengan nama file foto Anda) -->
                 <div class="reveal zoom-in delay-100 relative w-64 h-80 sm:w-80 sm:h-96 mx-auto mb-8 rounded-t-full rounded-b-3xl p-2.5 border-2 border-gold/70 shadow-xl bg-ivory overflow-hidden">
-                    <svg viewBox="0 0 460 520" class="w-full h-full rounded-t-full rounded-b-2xl object-cover object-top" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <!-- Latar Belakang Krem Hangat -->
-                            <linearGradient id="heroBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#FDFBF7"/>
-                                <stop offset="100%" stop-color="#F6EFE5"/>
-                            </linearGradient>
-                            <!-- Gradasi Kulit Hangat Lembut (Faceless) -->
-                            <linearGradient id="skinToneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#F6CEB2"/>
-                                <stop offset="65%" stop-color="#EBB795"/>
-                                <stop offset="100%" stop-color="#DF9F7A"/>
-                            </linearGradient>
-                            <linearGradient id="skinShadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#E4A884"/>
-                                <stop offset="100%" stop-color="#D4916B"/>
-                            </linearGradient>
-                            <!-- Gradasi Peci Hitam -->
-                            <linearGradient id="peciVelvet" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#383432"/>
-                                <stop offset="55%" stop-color="#24211F"/>
-                                <stop offset="100%" stop-color="#171514"/>
-                            </linearGradient>
-                            <!-- Gradasi Baju Melayu Putih Gading -->
-                            <linearGradient id="bajuIvory" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FAF7F2"/>
-                                <stop offset="60%" stop-color="#EFE9E0"/>
-                                <stop offset="100%" stop-color="#DFD5C9"/>
-                            </linearGradient>
-                            <!-- Gradasi Kain Songket/Sarung & Kebaya Krem -->
-                            <linearGradient id="sarungBeige" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#E6DDD3"/>
-                                <stop offset="55%" stop-color="#D7C9BC"/>
-                                <stop offset="100%" stop-color="#C4B3A4"/>
-                            </linearGradient>
-                            <!-- Gradasi Hijab Putih Gading -->
-                            <linearGradient id="hijabSoft" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FCFAF7"/>
-                                <stop offset="65%" stop-color="#F2ECE4"/>
-                                <stop offset="100%" stop-color="#E3D9CE"/>
-                            </linearGradient>
-                        </defs>
-
-                        <!-- Kanvas Latar -->
-                        <rect width="460" height="520" fill="url(#heroBgGrad)"/>
-
-                        <!-- Lengkungan Arch Abu-Abu Kecokelatan Lembut di Belakang Pasangan -->
-                        <path d="M125,495 L125,225 C125,135 335,135 335,225 L335,495 Z" fill="#8D837E" opacity="0.72"/>
-
-                        <!-- =========================================================
-                             MEMPELAI PRIA (KIRI) - FACELESS VECTOR ART
-                        ========================================================== -->
-                        <g id="faceless-groom">
-                            <!-- Leher & Bayangan Dagu -->
-                            <path d="M142,162 L182,162 L184,195 C172,205 152,205 140,195 Z" fill="url(#skinShadowGrad)"/>
-
-                            <!-- Lengan Kanan Terangkat (Gestur Dua Jari / Peace) -->
-                            <path d="M122,188 C92,190 52,218 40,252 C32,272 44,292 66,284 C88,275 110,248 124,232 Z" fill="url(#bajuIvory)"/>
-                            <!-- Lipatan Bayangan Lengan Kanan -->
-                            <path d="M44,268 C58,282 84,264 114,232 L120,242 C92,275 62,294 44,282 Z" fill="#D5C9BC" opacity="0.75"/>
-
-                            <!-- Badan Baju Melayu Putih Gading -->
-                            <path d="M92,205 C96,188 128,182 164,182 C198,182 224,192 232,215 L236,365 L86,365 Z" fill="url(#bajuIvory)"/>
-                            <!-- Kerah Cekak Musang & Plaket Kancing -->
-                            <path d="M138,180 C150,188 174,188 186,180 L188,192 C174,202 150,202 136,192 Z" fill="#EAE2D7"/>
-                            <path d="M156,198 L168,198 L166,305 L154,305 Z" fill="#E3D9CD"/>
-                            <!-- Lipatan Kain Halus di Dada & Samping -->
-                            <path d="M96,245 Q135,265 154,258 L154,340 Q115,342 92,320 Z" fill="#F5F0E8" opacity="0.7"/>
-                            <path d="M182,295 L218,262 L212,322 L175,332 Z" fill="#D4C7B9" opacity="0.65"/>
-
-                            <!-- Kain Songket / Sarung Lilit Krem di Pinggang -->
-                            <path d="M84,335 C125,342 195,342 226,335 L234,495 L68,495 Z" fill="url(#sarungBeige)"/>
-                            <!-- Lipatan Kain Lilit Horizontal -->
-                            <path d="M82,358 Q155,374 224,356 L222,374 Q155,392 80,375 Z" fill="#C2B1A1" opacity="0.75"/>
-                            <path d="M76,412 Q145,425 202,395 L196,495 L168,495 Q176,435 74,432 Z" fill="#B9A696" opacity="0.55"/>
-
-                            <!-- Tangan Kanan Membentuk Gestur Dua Jari (Peace) Dekat Dagu -->
-                            <g id="groom-peace-hand">
-                                <!-- Telapak & Pergelangan -->
-                                <path d="M108,200 L132,196 C140,196 144,208 136,216 L114,224 Z" fill="url(#skinToneGrad)"/>
-                                <!-- Jari Telunjuk & Tengah (Membentuk V / Peace) -->
-                                <path d="M132,198 L166,184 C171,182 174,188 169,192 L136,206 Z" fill="url(#skinToneGrad)"/>
-                                <path d="M134,208 L172,214 C177,215 176,222 170,221 L132,216 Z" fill="url(#skinToneGrad)"/>
-                                <!-- Lipatan Jari Manis & Kelingking -->
-                                <path d="M126,215 C134,215 136,223 128,224 L116,224 Z" fill="url(#skinShadowGrad)"/>
-                            </g>
-
-                            <!-- Kepala & Wajah Faceless Pria -->
-                            <g id="groom-head">
-                                <!-- Telinga -->
-                                <path d="M128,136 C122,134 121,148 128,154 Z" fill="url(#skinShadowGrad)"/>
-                                <path d="M196,138 C203,136 204,150 196,156 Z" fill="url(#skinShadowGrad)"/>
-                                <!-- Kontur Wajah Tanpa Fitur (Faceless) -->
-                                <path d="M130,115 L194,115 L192,155 C190,178 174,191 161,191 C148,191 132,178 130,155 Z" fill="url(#skinToneGrad)"/>
-                                <!-- Bayangan Halus Rahang & Pipi -->
-                                <path d="M184,122 L193,122 L191,155 C189,176 174,189 161,190 C172,184 182,170 184,152 Z" fill="#DC9D78" opacity="0.45"/>
-                                <!-- Rambut Samping / Jambang -->
-                                <path d="M129,115 L134,115 L133,142 C130,138 128,128 129,115 Z" fill="#262321"/>
-                                <path d="M195,115 L186,115 L188,136 C191,144 193,146 195,142 Z" fill="#262321"/>
-                                <!-- Peci Hitam -->
-                                <path d="M128,117 C128,108 134,84 140,80 C152,82 174,84 188,83 C195,86 197,108 196,119 C174,115 148,115 128,117 Z" fill="url(#peciVelvet)"/>
-                                <!-- Highlight Halus Peci -->
-                                <path d="M142,86 Q164,89 184,87 C186,95 186,102 184,106 Q162,104 140,106 Z" fill="#46413E" opacity="0.35"/>
-                            </g>
-                        </g>
-
-                        <!-- =========================================================
-                             MEMPELAI WANITA (KANAN) - FACELESS VECTOR ART
-                        ========================================================== -->
-                        <g id="faceless-bride">
-                            <!-- Ujung Kain Hijab Menjuntai di Belakang Kanan -->
-                            <path d="M328,235 C342,275 352,320 364,348 C355,346 346,340 338,332 L322,275 Z" fill="#D5C8BA"/>
-
-                            <!-- Gaun / Kebaya Modern Krem Hangat -->
-                            <path d="M214,265 C222,238 258,230 292,235 C324,240 342,262 346,295 L354,488 C338,495 322,482 308,492 C292,480 274,494 256,486 C238,494 220,482 204,490 Z" fill="url(#sarungBeige)"/>
-                            <!-- Lipatan Vertikal & Plaket Tengah Gaun -->
-                            <path d="M254,282 L262,282 L252,486 L242,486 Z" fill="#B5A190" opacity="0.65"/>
-                            <path d="M224,315 L242,358 L226,356 L216,425 Z" fill="#B8A595" opacity="0.5"/>
-                            <path d="M298,358 C314,352 328,335 336,315 L334,348 C322,366 306,374 294,370 Z" fill="#BAA797" opacity="0.55"/>
-
-                            <!-- Hijab Putih Gading Menutup Dada & Menjuntai Lembut -->
-                            <path d="M222,195 C218,154 246,134 278,140 C312,146 334,178 338,225 C342,265 326,294 294,296 C258,298 228,278 218,242 Z" fill="url(#hijabSoft)"/>
-                            <!-- Lipatan Drapery Hijab di Dada -->
-                            <path d="M224,225 Q268,266 316,238 C312,256 286,274 256,268 Q232,262 222,242 Z" fill="#DFD5C9" opacity="0.7"/>
-                            <path d="M254,274 Q292,284 328,262 C322,284 296,298 268,294 Z" fill="#D5C8BA" opacity="0.6"/>
-
-                            <!-- Wajah Faceless Wanita (Sedikit Miring Hangat ke Arah Pria) -->
-                            <g transform="rotate(-10 256 205)">
-                                <!-- Wajah Tanpa Fitur -->
-                                <path d="M228,184 C232,162 276,164 282,188 C286,212 272,232 254,234 C236,234 224,210 228,184 Z" fill="url(#skinToneGrad)"/>
-                                <!-- Bayangan Pipi Kanan Dalam Hijab -->
-                                <path d="M274,178 C282,186 284,210 272,226 C264,232 256,234 250,234 C264,228 274,212 274,178 Z" fill="#D89874" opacity="0.6"/>
-                                <!-- Bingkai Tepi Hijab di Sekitar Wajah -->
-                                <path d="M226,184 C234,166 272,168 282,188 C272,174 236,172 226,184 Z" fill="#DFD4C8"/>
-                            </g>
-
-                            <!-- Lengan Kanan Wanita Menggandeng Lengan Pria -->
-                            <path d="M222,225 C208,248 202,276 202,302 L224,306 C228,282 234,258 242,240 Z" fill="url(#hijabSoft)"/>
-                            <!-- Tangan Wanita Melingkar di Lengan Pria -->
-                            <g transform="translate(192, 294)">
-                                <path d="M0,4 C6,-2 22,0 26,8 C29,15 24,26 14,27 C4,28 -4,20 0,4 Z" fill="url(#skinToneGrad)"/>
-                                <!-- Garis Jari Lembut -->
-                                <path d="M6,8 Q16,9 22,12 M5,14 Q15,15 21,18 M6,20 Q14,21 19,23" stroke="#CE8C68" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-                            </g>
-
-                            <!-- Buket Bunga Mawar Putih & Daun Hijau (Tangan Kiri Wanita) -->
-                            <g id="bridal-bouquet" transform="translate(362, 232)">
-                                <!-- Daun-daun Hijau Sage & Olive -->
-                                <path d="M-8,12 C-24,-12 -22,-38 -12,-54 C-4,-36 -2,-14 -4,12 Z" fill="#6F894E"/>
-                                <path d="M2,10 C-6,-18 4,-44 18,-58 C16,-36 12,-14 6,10 Z" fill="#5D773E"/>
-                                <path d="M12,14 C24,-10 44,-26 64,-30 C48,-14 32,2 16,16 Z" fill="#7D975B"/>
-                                <path d="M16,22 C36,10 60,12 78,24 C56,28 34,28 16,24 Z" fill="#637D44"/>
-                                <path d="M-12,18 C-28,6 -42,6 -52,14 C-38,18 -24,22 -12,22 Z" fill="#7D975B"/>
-                                <path d="M14,30 C32,32 50,42 62,54 C44,48 26,40 12,34 Z" fill="#5D773E"/>
-
-                                <!-- Batang Bunga Hijau -->
-                                <g stroke="#688247" stroke-width="3.2" stroke-linecap="round">
-                                    <line x1="-2" y1="18" x2="-24" y2="76"/>
-                                    <line x1="3" y1="20" x2="-18" y2="80"/>
-                                    <line x1="8" y1="22" x2="-12" y2="82"/>
-                                    <line x1="13" y1="24" x2="-6" y2="78"/>
-                                </g>
-                                <!-- Pita Pengikat Buket Putih Gading -->
-                                <path d="M-10,32 L16,42 L11,54 L-15,44 Z" fill="#F8F5F0" stroke="#DFD6CA" stroke-width="1"/>
-
-                                <!-- Kelopak Mawar Putih Berlapis (Soft Shading) -->
-                                <!-- Mawar 1 (Kiri Atas) -->
-                                <g transform="translate(-26, -22)">
-                                    <ellipse cx="0" cy="0" rx="18" ry="15" transform="rotate(-25)" fill="#F3EFEA"/>
-                                    <path d="M-12,-4 C-6,-14 10,-12 14,-2 C8,6 -6,8 -12,-4 Z" fill="#FAF8F5"/>
-                                    <path d="M-6,-2 C-2,-8 6,-7 8,-1" stroke="#DDD4C8" stroke-width="1.5" fill="none"/>
-                                </g>
-                                <!-- Mawar 2 (Tengah Kecil) -->
-                                <g transform="translate(-2, -6)">
-                                    <circle cx="0" cy="0" r="13" fill="#EFEAE3"/>
-                                    <circle cx="-2" cy="-2" r="9" fill="#FAF8F5"/>
-                                    <path d="M-5,-2 Q0,-6 4,-1" stroke="#D9CFC2" stroke-width="1.4" fill="none"/>
-                                </g>
-                                <!-- Mawar 3 (Kanan Atas) -->
-                                <g transform="translate(26, -18)">
-                                    <ellipse cx="0" cy="0" rx="20" ry="13" transform="rotate(15)" fill="#F2EDE6"/>
-                                    <path d="M-14,-2 C-6,-10 12,-9 16,1 C8,7 -8,6 -14,-2 Z" fill="#FCFBF9"/>
-                                </g>
-                                <!-- Mawar 4 (Tengah Bawah) -->
-                                <g transform="translate(8, 16)">
-                                    <circle cx="0" cy="0" r="15" fill="#EBE5DD"/>
-                                    <circle cx="-2" cy="-2" r="11" fill="#F9F7F3"/>
-                                    <path d="M-6,0 C-2,-6 5,-5 7,1" stroke="#D6CCC0" stroke-width="1.5" fill="none"/>
-                                </g>
-                                <!-- Mawar 5 (Kanan) -->
-                                <g transform="translate(46, 6)">
-                                    <ellipse cx="0" cy="0" rx="21" ry="14" transform="rotate(28)" fill="#F4F0EA"/>
-                                    <path d="M-14,-3 C-4,-11 12,-8 16,2 C6,8 -8,6 -14,-3 Z" fill="#FFFFFF"/>
-                                </g>
-
-                                <!-- Tangan Kiri Wanita Memegang Batang Buket -->
-                                <g transform="translate(-6, 36)">
-                                    <path d="M-4,0 C6,-2 22,4 22,12 C22,20 12,26 2,24 C-6,22 -10,12 -4,0 Z" fill="url(#skinToneGrad)"/>
-                                    <path d="M6,5 Q15,7 19,10 M5,11 Q14,13 18,16 M4,17 Q12,18 16,20" stroke="#CE8C68" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-                                </g>
-                            </g>
-                        </g>
-
-                        <!-- =========================================================
-                             LENGAN & TANGAN KIRI PRIA (LAYER DEPAN GANDENGAN)
-                        ========================================================== -->
-                        <g id="groom-front-arm">
-                            <!-- Lengan Kiri Baju Melayu -->
-                            <path d="M212,215 L242,225 L234,322 L176,388 L152,364 L198,308 Z" fill="url(#bajuIvory)"/>
-                            <!-- Bayangan Lipatan Siku -->
-                            <path d="M198,308 L234,322 L176,388 L166,376 L214,320 Z" fill="#D6C9BB" opacity="0.65"/>
-                            <!-- Tangan Kiri Pria -->
-                            <path d="M154,366 C138,372 122,382 116,392 C114,396 118,399 124,396 L136,390 L122,408 C119,412 124,415 128,411 L142,398 L130,415 C128,419 133,421 137,417 L150,402 L140,417 C138,421 143,423 147,418 L168,394 L174,386 Z" fill="url(#skinToneGrad)"/>
-                        </g>
-                    </svg>
+                    <img src="2.jpeg" alt="Rayi & Faiz" onerror="this.onerror=null;this.src='https://placehold.co/600x800/EDE3D2/8F4E4B?text=Foto+Utama';" class="w-full h-full rounded-t-full rounded-b-2xl object-cover object-top">
                 </div>
 
                 <h1 class="reveal delay-200 font-display text-5xl sm:text-7xl text-sage-dark font-medium mb-3">
@@ -473,56 +276,9 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-11 gap-10 items-center">
                     <!-- Mempelai Pria -->
-                    <div class="reveal md:col-span-5 bg-cream/70 border border-gold/30 rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="reveal md:col-span-5 bg-cream/85 border border-gold/45 rounded-2xl p-8 vintage-frame hover:shadow-lg transition-shadow">
                         <div class="w-40 h-40 mx-auto mb-6 rounded-full p-1.5 border-2 border-gold shadow-md bg-ivory overflow-hidden">
-                            <svg viewBox="0 0 240 240" class="w-full h-full rounded-full object-cover object-top" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="bgGroomSingle" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#FDFBF7"/>
-                                        <stop offset="100%" stop-color="#F2EAE0"/>
-                                    </linearGradient>
-                                    <linearGradient id="skinGroomSingle" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#F6CEB2"/>
-                                        <stop offset="65%" stop-color="#EBB795"/>
-                                        <stop offset="100%" stop-color="#DF9F7A"/>
-                                    </linearGradient>
-                                    <linearGradient id="peciGroomSingle" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#383432"/>
-                                        <stop offset="55%" stop-color="#24211F"/>
-                                        <stop offset="100%" stop-color="#171514"/>
-                                    </linearGradient>
-                                    <linearGradient id="bajuGroomSingle" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#FAF7F2"/>
-                                        <stop offset="60%" stop-color="#EFE9E0"/>
-                                        <stop offset="100%" stop-color="#DFD5C9"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="240" height="240" fill="url(#bgGroomSingle)"/>
-                                <!-- Arch Lembut di Belakang -->
-                                <path d="M52,240 L52,125 C52,72 188,72 188,125 L188,240 Z" fill="#8D837E" opacity="0.22"/>
-                                <!-- Leher -->
-                                <path d="M100,145 L140,145 L142,178 C130,188 110,188 98,178 Z" fill="#E2A480"/>
-                                <!-- Baju Melayu Putih Gading -->
-                                <path d="M40,208 C45,180 80,170 120,170 C160,170 195,180 200,208 L206,240 L34,240 Z" fill="url(#bajuGroomSingle)"/>
-                                <!-- Kerah Cekak Musang & Plaket -->
-                                <path d="M96,168 C108,176 132,176 144,168 L146,180 C132,190 108,190 94,180 Z" fill="#EAE2D7"/>
-                                <path d="M114,186 L126,186 L125,240 L113,240 Z" fill="#E3D9CD"/>
-                                <!-- Lipatan Kain Lembut -->
-                                <path d="M52,215 Q92,232 112,226 L112,240 L46,240 Z" fill="#F6F2EB" opacity="0.75"/>
-                                <path d="M150,218 L188,200 L194,240 L146,240 Z" fill="#D8CCC0" opacity="0.5"/>
-                                <!-- Telinga -->
-                                <path d="M84,114 C78,112 77,126 84,132 Z" fill="#E2A480"/>
-                                <path d="M156,114 C163,112 164,126 156,132 Z" fill="#E2A480"/>
-                                <!-- Wajah Faceless Pria -->
-                                <path d="M86,90 L154,90 L152,134 C150,158 134,172 120,172 C106,172 90,158 88,134 Z" fill="url(#skinGroomSingle)"/>
-                                <path d="M144,96 L153,96 L151,134 C149,156 134,170 120,171 C132,164 142,150 144,130 Z" fill="#DC9D78" opacity="0.45"/>
-                                <!-- Rambut Samping -->
-                                <path d="M85,90 L90,90 L89,118 C86,114 84,104 85,90 Z" fill="#262321"/>
-                                <path d="M155,90 L146,90 L148,114 C151,122 153,124 155,118 Z" fill="#262321"/>
-                                <!-- Peci Hitam -->
-                                <path d="M84,92 C84,82 90,54 96,50 C108,52 132,54 146,53 C153,56 156,82 155,94 C132,90 104,90 84,92 Z" fill="url(#peciGroomSingle)"/>
-                                <path d="M98,56 Q120,59 142,57 C144,66 144,74 142,79 Q120,77 96,79 Z" fill="#46413E" opacity="0.35"/>
-                            </svg>
+                            <img src="sp.jpeg" alt="Muhammad Faiz, S. Hum" onerror="this.onerror=null;this.src='https://placehold.co/400x400/EDE3D2/8F4E4B?text=Faiz';" class="w-full h-full rounded-full object-cover object-top">
                         </div>
                         <h3 class="font-display text-2xl sm:text-3xl text-sage-dark font-semibold mb-2">Muhammad Faiz, S. Hum</h3>
                         <p class="text-xs uppercase tracking-widest text-gold-dark font-semibold mb-3">Putra Keempat Dari</p>
@@ -537,64 +293,9 @@
                     </div>
 
                     <!-- Mempelai Wanita -->
-                    <div class="reveal delay-200 md:col-span-5 bg-cream/70 border border-gold/30 rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="reveal delay-200 md:col-span-5 bg-cream/85 border border-gold/45 rounded-2xl p-8 vintage-frame hover:shadow-lg transition-shadow">
                         <div class="w-40 h-40 mx-auto mb-6 rounded-full p-1.5 border-2 border-gold shadow-md bg-ivory overflow-hidden">
-                            <svg viewBox="0 0 240 240" class="w-full h-full rounded-full object-cover object-top" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="bgBrideSingle" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#FDFBF7"/>
-                                        <stop offset="100%" stop-color="#F2EAE0"/>
-                                    </linearGradient>
-                                    <linearGradient id="skinBrideSingle" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#F6CEB2"/>
-                                        <stop offset="65%" stop-color="#EBB795"/>
-                                        <stop offset="100%" stop-color="#DF9F7A"/>
-                                    </linearGradient>
-                                    <linearGradient id="hijabBrideSingle" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#FCFAF7"/>
-                                        <stop offset="65%" stop-color="#F2ECE4"/>
-                                        <stop offset="100%" stop-color="#E3D9CE"/>
-                                    </linearGradient>
-                                    <linearGradient id="dressBrideSingle" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#E6DDD3"/>
-                                        <stop offset="55%" stop-color="#D7C9BC"/>
-                                        <stop offset="100%" stop-color="#C4B3A4"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="240" height="240" fill="url(#bgBrideSingle)"/>
-                                <!-- Arch Lembut di Belakang -->
-                                <path d="M52,240 L52,125 C52,72 188,72 188,125 L188,240 Z" fill="#8D837E" opacity="0.22"/>
-                                <!-- Busana Krem / Ivory Hangat -->
-                                <path d="M52,205 C58,180 90,172 120,172 C150,172 182,180 188,205 L196,240 L44,240 Z" fill="url(#dressBrideSingle)"/>
-                                <path d="M115,190 L125,190 L125,240 L115,240 Z" fill="#B5A190" opacity="0.6"/>
-                                <!-- Hijab Putih Gading Menjuntai Lembut -->
-                                <path d="M62,115 C60,64 92,46 122,48 C154,50 180,76 182,122 C185,168 168,204 126,208 C82,210 64,174 62,115 Z" fill="url(#hijabBrideSingle)"/>
-                                <!-- Lipatan Drapery Hijab -->
-                                <path d="M68,150 Q118,186 172,158 C166,178 142,194 112,190 Q82,184 68,166 Z" fill="#DFD5C9" opacity="0.7"/>
-                                <path d="M90,192 Q132,202 168,182 C162,200 138,210 106,208 Z" fill="#D5C8BA" opacity="0.6"/>
-                                <!-- Wajah Faceless Wanita -->
-                                <g transform="rotate(-6 116 118)">
-                                    <path d="M84,98 C88,74 138,76 144,102 C148,128 134,150 114,152 C94,152 80,126 84,98 Z" fill="url(#skinBrideSingle)"/>
-                                    <path d="M136,92 C144,100 146,126 134,144 C126,150 116,152 110,152 C124,146 136,128 136,92 Z" fill="#D89874" opacity="0.6"/>
-                                    <path d="M82,98 C92,78 134,80 144,102 C134,86 94,84 82,98 Z" fill="#DFD4C8"/>
-                                </g>
-                                <!-- Buket Mawar Putih Kecil di Kanan Bawah -->
-                                <g transform="translate(178, 178)">
-                                    <path d="M-4,8 C-14,-8 -12,-24 -4,-34 C2,-22 4,-8 0,8 Z" fill="#6F894E"/>
-                                    <path d="M6,8 C14,-6 28,-16 40,-18 C30,-8 18,2 8,10 Z" fill="#7D975B"/>
-                                    <path d="M8,14 C22,8 36,10 46,18 C32,20 18,20 8,16 Z" fill="#5D773E"/>
-                                    <line x1="0" y1="12" x2="-12" y2="48" stroke="#688247" stroke-width="2.5" stroke-linecap="round"/>
-                                    <line x1="5" y1="14" x2="-7" y2="50" stroke="#688247" stroke-width="2.5" stroke-linecap="round"/>
-                                    <circle cx="-12" cy="-12" r="11" fill="#F3EFEA"/>
-                                    <circle cx="-13" cy="-13" r="8" fill="#FAF8F5"/>
-                                    <circle cx="8" cy="-8" r="11" fill="#EFEAE3"/>
-                                    <circle cx="7" cy="-9" r="8" fill="#FFFFFF"/>
-                                    <circle cx="2" cy="8" r="10" fill="#EBE5DD"/>
-                                    <circle cx="1" cy="7" r="7" fill="#FAF8F5"/>
-                                    <!-- Tangan Memegang Buket -->
-                                    <path d="M-8,20 C0,18 12,22 12,28 C12,34 4,38 -4,36 C-10,34 -12,28 -8,20 Z" fill="url(#skinBrideSingle)"/>
-                                </g>
-                            </svg>
+                            <img src="sc.jpeg" alt="Rayi Seftiyana, S. Si" onerror="this.onerror=null;this.src='https://placehold.co/400x400/EDE3D2/8F4E4B?text=Rayi';" class="w-full h-full rounded-full object-cover object-top">
                         </div>
                         <h3 class="font-display text-2xl sm:text-3xl text-sage-dark font-semibold mb-2">Rayi Seftiyana, S. Si</h3>
                         <p class="text-xs uppercase tracking-widest text-gold-dark font-semibold mb-3">Putri Bungsu Dari</p>
@@ -605,6 +306,137 @@
                 </div>
             </div>
         </section>
+
+        <!-- PERJALANAN CINTA (LOVE STORY) -->
+        <section class="py-24 px-6 bg-cream/80 border-t border-gold/25 relative overflow-hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="reveal uppercase tracking-[0.25em] text-xs text-gold-dark font-semibold mb-2">Our Journey</p>
+                    <h2 class="reveal delay-100 font-display text-3xl sm:text-5xl text-sage-dark mb-4">Kisah Cinta Kami</h2>
+                    <div class="gold-divider w-40 mx-auto"></div>
+                </div>
+
+                <!-- Linimasa Vertikal Modern Vintage -->
+                <div class="relative">
+                    <!-- Garis Tengah Emas -->
+                    <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-gold to-transparent -translate-x-1/2"></div>
+                    <div class="md:hidden absolute left-6 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-gold to-transparent"></div>
+
+                    <div class="space-y-12">
+                        <!-- Babak 1: 22 Juli 2026 -->
+                        <div class="reveal relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                            <div class="md:w-[45%] pl-14 md:pl-0 md:text-right">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-sage-dark text-gold text-xs font-display tracking-wider mb-3 shadow-sm">
+                                    22 Juli 2026
+                                </span>
+                                <h3 class="font-display text-xl sm:text-2xl text-sage-dark font-semibold mb-2">Sapaan Awal "Assalamualaikum"</h3>
+                                <div class="bg-ivory/95 border border-gold/40 rounded-2xl p-6 vintage-frame text-sm text-charcoal/85 leading-relaxed">
+                                    Tak pernah terbayang perjalanan cinta ini berawal dari perkenalan sederhana yang tak sepenuhnya mudah. Menjelang 22 Juli 2026, setelah penuh pertimbangan dan meminta izin melalui sang bibi yang mengenalkannya dengan rekan kerjanya, Rayi Seftiyana, Muhammad Faiz memberanikan diri mengirim pesan pembuka: <span class="italic font-serif font-semibold text-sage-dark">"Assalamualaikum..."</span> — sapaan awal untuk sosok yang kelak menjadi kekasih seumur hidupnya.
+                                </div>
+                            </div>
+                            <!-- Titik Ornamen Linimasa -->
+                            <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-ivory border-2 border-gold flex items-center justify-center text-sage-dark shadow-md z-10">
+                                <i class="fa-solid fa-envelope-open text-xs text-gold-dark"></i>
+                            </div>
+                            <div class="hidden md:block md:w-[45%]"></div>
+                        </div>
+
+                        <!-- Babak 2: 6 Agustus 2026 & 3 Oktober 2026 -->
+                        <div class="reveal delay-100 relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                            <div class="hidden md:block md:w-[45%]"></div>
+                            <!-- Titik Ornamen Linimasa -->
+                            <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-ivory border-2 border-gold flex items-center justify-center text-sage-dark shadow-md z-10">
+                                <i class="fa-solid fa-ring text-xs text-gold-dark"></i>
+                            </div>
+                            <div class="md:w-[45%] pl-14 md:pl-0 md:text-left">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-sage-dark text-gold text-xs font-display tracking-wider mb-3 shadow-sm">
+                                    6 Agustus &amp; 3 Oktober 2026
+                                </span>
+                                <h3 class="font-display text-xl sm:text-2xl text-sage-dark font-semibold mb-2">Pertemuan Pertama Hingga Khitbah</h3>
+                                <div class="bg-ivory/95 border border-gold/40 rounded-2xl p-6 vintage-frame text-sm text-charcoal/85 leading-relaxed">
+                                    Perkenalan lewat pesan itu berlanjut pada tatap muka pertama di sebuah kedai ramen pada 6 Agustus 2026. Pertemuan perdana tersebut tak langsung berjalan mulus. Satu hal sempat menciptakan jarak di antara keduanya. Namun, takdir Allah tidak menggariskan perpisahan, melainkan ruang untuk terus mengenal hingga mereka resmi bertunangan pada <span class="font-semibold text-sage-dark">3 Oktober 2026</span>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Babak 3: 9 Januari 2027 -->
+                        <div class="reveal delay-200 relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                            <div class="md:w-[45%] pl-14 md:pl-0 md:text-right">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-gold text-sage-dark font-bold text-xs font-display tracking-wider mb-3 shadow-sm">
+                                    9 Januari 2027
+                                </span>
+                                <h3 class="font-display text-xl sm:text-2xl text-sage-dark font-semibold mb-2">Mengikat Janji Suci Pernikahan</h3>
+                                <div class="bg-sage-dark text-ivory border border-gold/50 rounded-2xl p-6 vintage-frame text-sm text-ivory/90 leading-relaxed">
+                                    Sungguh waktu yang singkat, mengingat tiga bulan sebelumnya mereka bahkan belum saling mengenal. Namun ketika Allah sudah berkehendak, waktu tak lagi menjadi batas yang membawa <span class="text-gold font-semibold">Muhammad Faiz</span> dan <span class="text-gold font-semibold">Rayi Seftiyana</span> mengikat janji suci pernikahan pada <span class="text-gold font-semibold">9 Januari 2027</span>.
+                                </div>
+                            </div>
+                            <!-- Titik Ornamen Linimasa -->
+                            <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gold border-2 border-ivory flex items-center justify-center text-sage-dark shadow-lg z-10">
+                                <i class="fa-solid fa-heart text-sm"></i>
+                            </div>
+                            <div class="hidden md:block md:w-[45%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERI FOTO MODERN VINTAGE -->
+        <section class="py-24 px-6 bg-ivory border-t border-gold/25">
+            <div class="max-w-5xl mx-auto text-center">
+                <p class="reveal uppercase tracking-[0.25em] text-xs text-gold-dark font-semibold mb-2">Our Moments</p>
+                <h2 class="reveal delay-100 font-display text-3xl sm:text-5xl text-sage-dark mb-14">Galeri Foto</h2>
+
+                <!-- Grid 3 Foto Berdua -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-7">
+                    <!-- Foto 1 -->
+                    <div onclick="openGalleryModal(0)" class="reveal group cursor-pointer bg-cream p-3.5 rounded-2xl border border-gold/45 vintage-frame transition-all duration-500 hover:-translate-y-1.5">
+                        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-ivory border border-gold/30">
+                            <img src="1.jpeg" alt="Galeri Foto 1" onerror="this.onerror=null;this.src='https://placehold.co/600x800/EDE3D2/8F4E4B?text=DSC05577';" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-sage-dark/0 group-hover:bg-sage-dark/20 transition-colors flex items-center justify-center">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-ivory/90 text-sage-dark flex items-center justify-center shadow-md">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foto 2 -->
+                    <div onclick="openGalleryModal(1)" class="reveal delay-100 group cursor-pointer bg-cream p-3.5 rounded-2xl border border-gold/45 vintage-frame transition-all duration-500 hover:-translate-y-1.5">
+                        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-ivory border border-gold/30">
+                            <img src="2.jpeg" alt="Galeri Foto 2" onerror="this.onerror=null;this.src='https://placehold.co/600x800/EDE3D2/8F4E4B?text=DSC05563';" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-sage-dark/0 group-hover:bg-sage-dark/20 transition-colors flex items-center justify-center">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-ivory/90 text-sage-dark flex items-center justify-center shadow-md">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foto 3 -->
+                    <div onclick="openGalleryModal(2)" class="reveal delay-200 group cursor-pointer bg-cream p-3.5 rounded-2xl border border-gold/45 vintage-frame transition-all duration-500 hover:-translate-y-1.5">
+                        <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-ivory border border-gold/30">
+                            <img src="3.jpeg" alt="Galeri Foto 3" onerror="this.onerror=null;this.src='https://placehold.co/600x800/EDE3D2/8F4E4B?text=DSC05572';" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-sage-dark/0 group-hover:bg-sage-dark/20 transition-colors flex items-center justify-center">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-ivory/90 text-sage-dark flex items-center justify-center shadow-md">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODAL LIGHTBOX GALERI (HANYA FOTO TANPA TEKS) -->
+        <div id="gallery-modal" class="fixed inset-0 z-[90] bg-charcoal/85 backdrop-blur-md hidden items-center justify-center p-4 transition-opacity duration-300" onclick="closeGalleryModal()">
+            <div class="relative max-w-md w-full bg-ivory rounded-3xl p-4 border-2 border-gold shadow-2xl" onclick="event.stopPropagation()">
+                <button onclick="closeGalleryModal()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-sage-dark text-gold border border-gold flex items-center justify-center shadow-lg hover:bg-sage cursor-pointer z-10">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div id="gallery-modal-visual" class="w-full aspect-[4/5] rounded-2xl overflow-hidden border border-gold/40 bg-cream"></div>
+            </div>
+        </div>
 
         <!-- HITUNG MUNDUR (COUNTDOWN TIMER) -->
         <section class="py-16 px-6 bg-cream border-y border-gold/25">
@@ -641,7 +473,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Kartu Akad Nikah -->
-                    <div class="reveal bg-sage-dark text-ivory rounded-3xl p-8 sm:p-10 shadow-xl border border-gold/30 relative overflow-hidden">
+                    <div class="reveal bg-sage-dark text-ivory rounded-2xl p-8 sm:p-10 shadow-xl border border-gold/45 relative overflow-hidden vintage-frame">
                         <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold text-xl">
                             <i class="fa-solid fa-ring"></i>
                         </div>
@@ -666,7 +498,7 @@
                     </div>
 
                     <!-- Kartu Resepsi -->
-                    <div class="reveal delay-200 bg-cream text-charcoal rounded-3xl p-8 sm:p-10 shadow-xl border border-gold/40 relative overflow-hidden">
+                    <div class="reveal delay-200 bg-cream text-charcoal rounded-2xl p-8 sm:p-10 shadow-xl border border-gold/50 relative overflow-hidden vintage-frame">
                         <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-sage/15 border border-sage flex items-center justify-center text-sage-dark text-xl">
                             <i class="fa-solid fa-champagne-glasses"></i>
                         </div>
@@ -720,7 +552,7 @@
                     </div>
 
                     <!-- Rekening 2: BANK MUAMALAT INDONESIA -->
-                    <div class="reveal delay-100 bg-gradient-to-br from-charcoal to-stone-800 text-ivory rounded-3xl p-7 shadow-lg border border-gold/40 text-left relative overflow-hidden">
+                    <div class="reveal delay-100 bg-gradient-to-br from-charcoal to-sage-dark text-ivory rounded-3xl p-7 shadow-lg border border-gold/40 text-left relative overflow-hidden">
                         <div class="flex justify-between items-center mb-6">
                             <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-gold">BANK MUAMALAT INDONESIA</span>
                             <i class="fa-solid fa-credit-card text-gold/70 text-xl"></i>
@@ -1411,6 +1243,29 @@
                 showToast('Gagal menyalin nomor rekening');
             }
             document.body.removeChild(tempInput);
+        }
+
+        // FUNGSI MODAL LIGHTBOX GALERI (MENAMPILKAN FOTO YANG DIKLIK)
+        function openGalleryModal(index) {
+            const modal = document.getElementById('gallery-modal');
+            const visualContainer = document.getElementById('gallery-modal-visual');
+
+            const galleryCards = document.querySelectorAll('[onclick^="openGalleryModal"]');
+            if (galleryCards[index]) {
+                const imgEl = galleryCards[index].querySelector('img');
+                if (imgEl) {
+                    visualContainer.innerHTML = `<img src="${imgEl.src}" alt="${imgEl.alt}" class="w-full h-full object-cover">`;
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         // FUNGSI TOAST NOTIFICATION
